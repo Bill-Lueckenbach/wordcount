@@ -1,14 +1,15 @@
 [project]
-name = "example"
+name = "wordcount"
 version = "0.1.0"
-description = "A small example project created from a template"
+description = "Google Learning Python word count exercise"
 readme = "README.md"
 requires-python = ">=3.13"
 license = { text = "MIT" }
 authors = [
     { name = "Bill Lueckenbach", email = "bill.lueckenbach@gmail.com" }
 ]
-keywords = ["example", "template"]
+keywords = ["word count"]
+
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",

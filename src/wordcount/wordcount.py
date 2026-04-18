@@ -1,0 +1,125 @@
+#!/usr/bin/python3
+# Copyright 2010 Google Inc.
+# Licensed under the Apache License, Version 2.0
+# http://www.apache.org/licenses/LICENSE-2.0
+
+# Google's Python Class
+# http://code.google.com/edu/languages/google-python-class/
+
+"""Wordcount exercise
+Google's Python class
+
+The main() below is already defined and complete. It calls print_words()
+and print_top() functions which you write.
+
+1. For the --count flag, implement a print_words(filename) function that counts
+how often each word appears in the text and prints:
+word1 count1
+word2 count2
+...
+
+Print the above list in order sorted by word (python will sort punctuation to
+come before letters -- that's fine). Store all the words as lowercase,
+so 'The' and 'the' count as the same word.
+
+2. For the --topcount flag, implement a print_top(filename) which is similar
+to print_words() but which prints just the top 20 most common words sorted
+so the most common word is first, then the next most common, and so on.
+
+Use str.split() (no arguments) to split on all whitespace.
+
+Workflow: don't build the whole program at once. Get it to an intermediate
+milestone and print your data structure and sys.exit(0).
+When that's working, try for the next milestone.
+
+Optional: define a helper function to avoid code duplication inside
+print_words() and print_top().
+
+"""
+
+import sys
+
+# +++your code here+++
+# Define print_words(filename) and print_top(filename) functions.
+# You could write a helper utility function that reads a file
+# and builds and returns a word/count dict for it.
+# Then print_words() and print_top() can just call the utility function.
+
+###
+
+def get_word_to_count(filename: str) -> dict:
+    """Opens a text file and returns a word_to_count dictionary
+    Args:
+        filename (str): name of the file, from the directory the program is run
+
+    Returns:
+        dict: A dictionary mapping words to their counts
+    """
+    word_to_count = {}
+
+    with open(filename, "r") as f:
+        filename_text: str = f.read()
+        words = filename_text.lower().split()
+        for word in words:
+            if word not in word_to_count:
+                word_to_count[word] = 1
+            else:
+                word_to_count[word] += 1
+        return word_to_count
+
+def print_words(word_to_count: dict) -> None:
+    """Prints the word and the number of time each word occurs in assending word order
+    
+    Args:
+        word_to_count (dict): Dictionary of words with the number of times each word 
+        occurs in the text
+
+    Returns:
+        None
+    """    
+    for word in sorted(word_to_count):
+        print(f"{word} {word_to_count[word]}")
+              
+    return None
+
+def print_top(word_to_count: dict) -> None:
+    """Print the 20 words that occur the most in the text in word_count order
+
+    Args:
+        word_to_count (dict):  Dictionary of words with the number of times each word 
+        occurs in the text
+    
+    Returns:
+        None
+    """    
+    top_20_words = sorted(
+                          word_to_count.items(),
+                          key = lambda item: item[1],
+                          reverse = True
+                          )[:20]
+    
+    for word, word_count in top_20_words:
+        print(f"{word} {word_count}")
+
+    return None
+    
+
+# This basic command line argument parsing code is provided and
+# calls the print_words() and print_top() functions which you must define.
+def main():
+    if len(sys.argv) != 3:
+        print('usage: ./wordcount.py {--count | --topcount} file')
+        sys.exit(1)
+
+    option = sys.argv[1]
+    filename = sys.argv[2]
+    if option == '--count':
+        print_words(filename)
+    elif option == '--topcount':
+        print_top(filename)
+    else:
+        print('unknown option: ' + option)
+        sys.exit(1)
+
+if __name__ == '__main__':
+    main()
